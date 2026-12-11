@@ -1,20 +1,20 @@
 # AGENTS.md
 
-This repository is the **HOME** pack for schematic readability (`wellmanifest/sch`).
+<!-- wellmanifest:source-links:v1 -->
+## Managed standard sources
 
-HOME vs ADOPT: `HOME wellmanifest`, `shape domain_pack`. Viewers, generators and CI
-runners **ADOPT** this pack. They must not keep a second readability SSOT as
-constants in their own source.
+- Repository: `wellmanifest/sch`
+- Local adoption manifest: [.governance/manifest.json](.governance/manifest.json)
+- Host contract: [.governance/agent-hosts.json](.governance/agent-hosts.json)
 
-The rule vocabulary is closed. A profile naming an unknown rule must fail loudly,
-never degrade into a rule that silently does nothing.
+<!-- end wellmanifest:source-links:v1 -->
 
-Boundary: this pack owns how the drawing reads. It does **not** own netlist truth
-or board parity — those belong to `wellmanifest/pcb`. A change that improves
-readability must never change connectivity; adopters are expected to verify that
-independently.
+This repository follows the `wellmanifest/new-project` policy-as-code standard.
+Fail-closed. Do not write code until this contract is followed.
 
-This pack is **propose-only**: it describes the profile, the rule vocabulary and
-the regression gate. It does not edit schematics and does not replace ERC.
-
-Prefer `$id` host `https://wellmanifest.com/schemas/...` (no release tags in `$id`).
+1. Read `AGENTS.md` and `.governance/manifest.json`.
+2. Allocate tickets only through `./project/new-ticket.sh`. Never commit on `main` or a dirty primary checkout.
+3. Work in a canonical worktree v5 (`.worktrees/ticket-NNN--slug`).
+4. Stay inside that ticket's `intent.json` `allowedPaths`.
+5. Put every final result in the owning repository through its ticket: reports and analyses under `docs/` per `wellmanifest/docs`, error runbooks under `errors/` per `wellmanifest/logs`, and runtime leases under `.subactor/leases/`. Never leave outputs or state only in `~/.local/state`, `/tmp`, or scratchpads.
+6. Run `./project/governance-check.sh` before claiming done.
