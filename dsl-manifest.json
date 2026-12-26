@@ -39,10 +39,12 @@
     ]
   },
   "ownedPaths": [
+    "dsl-manifest.json",
+    "README.md",
     "sch-standard.json",
-    "schemas",
-    "examples",
-    "docs"
+    "schemas/**",
+    "examples/**",
+    "docs/**"
   ],
   "artifacts": [
     {
