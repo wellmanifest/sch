@@ -1,5 +1,5 @@
 {
-  "$schema": "https://wellmanifest.dev/schemas/dsl-manifest/v1",
+  "$schema": "https://wellmanifest.com/schemas/dsl-manifest/v1",
   "schema": "wellmanifest.dsl/manifest/v1",
   "id": "wellmanifest.sch",
   "name": "Schematic Readability Contract Standard",
@@ -181,7 +181,7 @@
       "standard": "wellmanifest.dsl/manifest/v1",
       "version": "1",
       "relation": "implements",
-      "uri": "https://wellmanifest.dev/schemas/dsl-manifest/v1"
+      "uri": "https://wellmanifest.com/schemas/dsl-manifest/v1"
     },
     {
       "standard": "wellmanifest.pcb",
@@ -189,5 +189,22 @@
       "relation": "compatible-with",
       "uri": "https://github.com/wellmanifest/pcb"
     }
-  ]
+  ],
+  "standardsLock": {
+    "schema": "wellmanifest.standards-lock/v1",
+    "entries": [
+      {
+        "standard": "wellmanifest.dsl",
+        "version": "0.1.0-dev",
+        "repository": "https://github.com/wellmanifest/dsl",
+        "revision": "c9b44856168e80a0738342d0551c0f2ff64012c2",
+        "contracts": [
+          {
+            "ref": "https://wellmanifest.com/schemas/dsl-manifest/v1",
+            "digest": "sha256:e64b59c27c6ae20b7a889b03a33eddaab80c29d93492ac838bd6e06e6a74cf15"
+          }
+        ]
+      }
+    ]
+  }
 }
